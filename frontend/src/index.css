@@ -1,0 +1,143 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=Chivo+Mono:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 40 24% 96%;
+        --foreground: 224 25% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 224 25% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 224 25% 11%;
+        --primary: 17 100% 56%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 38 18% 91%;
+        --secondary-foreground: 224 25% 14%;
+        --muted: 38 16% 92%;
+        --muted-foreground: 220 12% 42%;
+        --accent: 38 20% 89%;
+        --accent-foreground: 224 25% 11%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 36 14% 85%;
+        --input: 36 14% 84%;
+        --ring: 17 100% 56%;
+        --radius: 0.75rem;
+        color-scheme: light;
+    }
+
+    .dark {
+        --background: 225 20% 4%;
+        --foreground: 210 40% 98%;
+        --card: 225 24% 10%;
+        --card-foreground: 210 40% 98%;
+        --popover: 226 21% 11%;
+        --popover-foreground: 210 40% 98%;
+        --primary: 17 100% 56%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 226 21% 14%;
+        --secondary-foreground: 210 40% 98%;
+        --muted: 226 21% 14%;
+        --muted-foreground: 215 20% 65%;
+        --accent: 226 21% 16%;
+        --accent-foreground: 210 40% 98%;
+        --destructive: 0 72% 51%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 225 23% 17%;
+        --input: 225 23% 20%;
+        --ring: 17 100% 56%;
+        color-scheme: dark;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased transition-colors duration-150;
+        margin: 0;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-image: radial-gradient(circle at 50% 0%, rgba(255, 94, 30, 0.1) 0%, rgba(255, 94, 30, 0) 55%);
+        background-repeat: no-repeat;
+    }
+
+    ::selection {
+        background: #ff5e1e;
+        color: #fff;
+    }
+}
+
+@layer components {
+    .display {
+        font-family: "Barlow Condensed", sans-serif;
+        @apply font-black uppercase tracking-tight;
+    }
+
+    .digits {
+        font-family: "Chivo Mono", monospace;
+        @apply font-extrabold tabular-nums text-amber-600 dark:text-amber-400;
+    }
+
+    .dark .digits {
+        text-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+
+    .eyebrow {
+        font-family: "Chivo Mono", monospace;
+        @apply text-[11px] font-bold uppercase tracking-[0.2em] text-orange-600 dark:text-orange-500;
+    }
+
+    .mono {
+        font-family: "Chivo Mono", monospace;
+        @apply tabular-nums;
+    }
+
+    .surface {
+        @apply rounded-xl border border-border bg-card text-card-foreground shadow-sm dark:shadow-none;
+    }
+
+    .surface-hover {
+        transition: border-color 0.15s ease, transform 0.15s ease;
+        @apply hover:-translate-y-0.5 hover:border-orange-500/50;
+    }
+
+    .court-lines {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' fill='none' stroke='rgba(255,94,30,0.14)' stroke-width='1.5'%3E%3Cpath d='M420 0v300M420 90h180M420 210h180'/%3E%3Ccircle cx='420' cy='150' r='60'/%3E%3Cpath d='M600 20H520a130 130 0 0 0 0 260h80'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right center;
+        background-size: auto 100%;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rise {
+    animation: rise 0.4s ease both;
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+}

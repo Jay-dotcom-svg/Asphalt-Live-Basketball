@@ -1,0 +1,255 @@
+{
+    "_meta": {
+        "app_name": "ASPHALT & ARENA (A&A Basketball)",
+        "description": "Comprehensive design system & UI/UX guidelines for a hybrid basketball hub marrying Dark & Bold Arena aesthetics (command-center contrast, LED scoreboard displays, neon orange shot clock alerts) with Retro Streetball grit (court-line geometry, asphalt textures, vintage warm clay, duotone sports badges, tactile trading cards).",
+        "theme": "dark_first_with_retro_warmth",
+        "target_framework": "React (JavaScript .js/.jsx), Tailwind CSS, Lucide Icons, Shadcn UI primitives, Recharts, Sonner, Framer Motion"
+    },
+    "persona_and_concept": {
+        "brand_name": "HARDWOOD & TARMAC (H&T Hoop Central)",
+        "aesthetic_fusion": [
+            "1. Dark & Bold Arena: Deep obsidian (#08090C), high-tension orange glow (#FF5E1E), LED 7-segment digital scoreboard digits, floor-level stadium glare, intense game stats tracking.",
+            "2. Retro Streetball / Rucker Park Grit: Sun-scorched clay (#C4703F), vintage cream court lines (#FDF6E2), stenciled player numbers, distressed court geometry (the key, three-point arc, free-throw circle overlays).",
+            "3. Swiss High-Contrast Editorial: Aggressive typography hierarchy, split-column box scores, stark borders (1px border-neutral-800 with 10% amber tint), ticker ribbon that feels like a live courtside arena ring."
+        ],
+        "emotional_tone": "Electric, visceral, tactile, authoritative, and historic. Feels like sitting courtside in a sold-out Game 7 while smelling asphalt and classic leather basketballs."
+    },
+    "typography": {
+        "google_fonts_to_import": [
+            "https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,900;1,700;1,900&family=Chivo+Mono:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        ],
+        "rules": {
+            "H1_Hero": "font-['Barlow_Condensed',sans-serif] font-black uppercase tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-[0.95] text-white drop-shadow-[0_4px_24px_rgba(255,94,30,0.25)]",
+            "H2_Section": "font-['Barlow_Condensed',sans-serif] font-black uppercase tracking-tight text-2xl sm:text-3xl lg:text-4xl text-neutral-100 flex items-center gap-3",
+            "H3_Sub": "font-['Barlow_Condensed',sans-serif] font-bold uppercase tracking-wider text-xl sm:text-2xl text-amber-500/95",
+            "Scoreboard_Digits": "font-['Chivo_Mono',monospace] font-extrabold tracking-tight tabular-nums text-amber-400 drop-shadow-[0_0_12px_rgba(251,191,36,0.35)]",
+            "Overline_Labels": "font-['Chivo_Mono',monospace] uppercase text-xs sm:text-[11px] font-bold tracking-[0.2em] text-orange-500",
+            "Body": "font-['Plus_Jakarta_Sans',sans-serif] text-sm sm:text-base leading-relaxed text-neutral-300 antialiased",
+            "Caption_Meta": "font-['Plus_Jakarta_Sans',sans-serif] text-xs leading-normal text-neutral-400"
+        },
+        "forbidden_fonts": [
+            "Inter for headings (strictly banned)",
+            "Space Grotesk (strictly banned for sports dashboards)",
+            "Comic Sans or uncurated display script"
+        ]
+    },
+    "color_palette": {
+        "background_primary": "#08090C",
+        "background_secondary": "#0F1117",
+        "background_elevated": "#161922",
+        "background_card_surface": "#13161F",
+        "arena_blaze_orange": "#FF5E1E",
+        "arena_glow_amber": "#FBBF24",
+        "retro_clay": "#C4703F",
+        "retro_court_cream": "#FBF5E8",
+        "scoreboard_neon_green": "#22C55E",
+        "live_indicator_red": "#EF4444",
+        "border_subtle": "#222736",
+        "border_active": "#FF5E1E",
+        "text_primary": "#F8FAFC",
+        "text_muted": "#94A3B8",
+        "text_accent": "#FB923C",
+        "tailwind_color_extensions": {
+            "arena-black": "#08090C",
+            "arena-dark": "#0F1117",
+            "arena-card": "#13161F",
+            "arena-orange": "#FF5E1E",
+            "arena-amber": "#FBBF24",
+            "retro-clay": "#C4703F",
+            "retro-cream": "#FBF5E8"
+        }
+    },
+    "spacing_and_layout_system": {
+        "mode": "Hybrid Tetris & High Density Grid",
+        "containers": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+        "padding_philosophy": "Generous spacing. Internal card padding must be minimum p-5 or p-6. Never allow text to touch card borders.",
+        "border_radius": "Rounded-xl for cards (12px), rounded-lg for buttons (8px), rounded-full for league switcher pills and status badges.",
+        "court_graphics_overlay": "Subtle SVG/CSS background with court keys (free-throw lane circle, 3-point arc perimeter line with opacity-5 to opacity-10) etched into headers and featured cards."
+    },
+    "key_features_and_architecture": {
+        "1_header_and_league_switcher": {
+            "location": "Top sticky navigation bar (h-20, backdrop-blur-2xl bg-[#08090C]/90 border-b border-[#222736] z-50)",
+            "elements": [
+                "Brand Logo: 'ASPHALT & ARENA' with vintage basketball hoop icon and fiery orange dot",
+                "League Switcher Pills (Horizontal Scrollable): NBA (active default), WNBA, EuroLeague, NCAA Men's, NCAA Women's, G-League, Street Tour. Must have distinct active badge (bg-[#FF5E1E] text-white shadow-lg shadow-orange-500/20) and inactive (bg-[#161922] text-neutral-400 hover:text-white hover:bg-[#1E2330])",
+                "Navigation Links: [Scores, Schedule, Standings, News, Teams, Players, Search]",
+                "Quick Search Button with keyboard shortcut dialog trigger (Cmd+K / Click)",
+                "Admin Portal quick link with Shield/Lock badge ('Admin CMS')"
+            ]
+        },
+        "2_live_scoreboard_ticker": {
+            "location": "Directly under header or top hero bar",
+            "style": "Continuous horizontal scoreboard ribbon with live pulse dot. Shows live period, scores, clock (e.g., 'Q4 02:18' or 'FINAL'), team abbreviations and logos, and 'BOX SCORE' modal trigger on click.",
+            "visual_treatment": "Scoreboard cards with dark LED border, glowing amber digits, and instant delta indicator."
+        },
+        "3_home_hero_and_featured": {
+            "tetris_bento_structure": {
+                "col_hero": "lg:col-span-8: Major game of the night or breaking league feature story with dramatic photo, overlay score badge, and post-game breakdown CTA.",
+                "col_live_action": "lg:col-span-4: Next upcoming marquee fixture with real-time countdown clock, arena venue details, and head-to-head odds/stats.",
+                "row_ticker_metrics": "Full width 4-stat banner: Total Points per Game leader, League TS%, Triple-Double Tracker, Clutch Player of Week."
+            }
+        },
+        "4_scores_and_box_score_modal": {
+            "scores_grid": "Date picker strip (Yesterday, Today, Tomorrow, Custom Calendar via Shadcn) + List of games with final/live scores, team records, high scorers for both sides, and 'Full Box Score' button.",
+            "box_score_view": "Shadcn Dialog or Dedicated Drawer showing starter vs bench stats (MIN, PTS, REB, AST, STL, BLK, FG%, 3PT%, FT%, +/-), shooting charts or team comparison bars (Rebounds, Paint PTS, Fastbreak PTS)."
+        },
+        "5_standings_table": {
+            "features": "Conference/Division tabs (Eastern vs Western, or Group Stages), columns: Rank, Team, W, L, PCT, GB, Home, Away, L10, Streak, Point Differential. Color-coded playoff seeds (1-6 Direct Playoff, 7-10 Play-In, 11-15 Lottery) with retro court-colored pip badges."
+        },
+        "6_teams_and_players_directory": {
+            "teams_view": "Grid of team cards with franchise colors, win/loss record, division ranking, top player spotlight, and link to Team Detail (Roster, Full Schedule, Stats).",
+            "players_view": "Card/Table view with filters by position (PG, SG, SF, PF, C), team, and stats sort (PPG, RPG, APG). Player detail modal/page with retro trading card look: player photo, jersey number, bio, radar chart or bar comparison, season stat line."
+        },
+        "7_news_and_editorial_hub": {
+            "layout": "Lead story + 3-column editorial grid. Filter tags: 'Trade Rumors', 'Game Recap', 'Draft Prospect', 'Streetball Heritage'. Detail page with author byline, read time, embedded box score snippet, and comments/social share."
+        },
+        "8_admin_cms_portal": {
+            "authentication": "Secure mock/token login with predefined credentials (admin@arena.com / hoopking2025) and demo auto-fill for testing.",
+            "capabilities": [
+                "Create, edit, and delete News Articles (with rich body text, cover image picker, category selector, featured toggle)",
+                "Add/Update Live Featured Banner & Game Announcements",
+                "Add Custom League Alert / Breaking News ticker",
+                "Persistent state via MongoDB FastAPI backend with pre-seeded rich mock fallback for bulletproof instant operation."
+            ]
+        }
+    },
+    "image_urls": {
+        "hero_and_arenas": [
+            {
+                "url": "https://images.unsplash.com/photo-1570587031956-6b6d5694ea11?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHw0fHxiYXNrZXRiYWxsJTIwYXJlbmElMjBnYW1lJTIwZHVua3xlbnwwfHx8fDE3OTYxMzE2NzB8MA&ixlib=rb-4.1.0&q=85",
+                "category": "Hero Banner / Arena Grand View",
+                "description": "Expansive illuminated NBA-style basketball arena court with illuminated center-hung jumbotron and stadium seating."
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1626003573503-2e088d82c647?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwyfHxiYXNrZXRiYWxsJTIwYXJlbmElMjBnYW1lJTIwZHVua3xlbnwwfHx8fDE3OTYxMzE2NzB8MA&ixlib=rb-4.1.0&q=85",
+                "category": "Arena Night Atmospheric",
+                "description": "Night arena packed crowd cheering for prime basketball action under high-lumen floodlights."
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1577416412292-747c6607f055?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxiYXNrZXRiYWxsJTIwYXJlbmElMjBnYW1lJTIwZHVua3xlbnwwfHx8fDE3OTYxMzE2NzB8MA&ixlib=rb-4.1.0&q=85",
+                "category": "Arena Court Close-up",
+                "description": "Pristine polished arena hardwood floor reflecting NBA glass backboard under stadium spotlights."
+            }
+        ],
+        "players_and_action": [
+            {
+                "url": "https://images.unsplash.com/photo-1584992120020-defa7d36fdfb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHw0fHxiYXNrZXRiYWxsJTIwcGxheWVyJTIwYWN0aW9uJTIwY291cnR8ZW58MHx8fHwxNzk2MTMxNjcwfDA&ixlib=rb-4.1.0&q=85",
+                "category": "Player Slam Dunk Action",
+                "description": "Athletic basketball player elevated mid-air attacking the rim with two-handed slam dunk."
+            },
+            {
+                "url": "https://images.unsplash.com/flagged/photo-1577416336755-0b86c3e4f1d8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwyfHxiYXNrZXRiYWxsJTIwcGxheWVyJTIwYWN0aW9uJTIwY291cnR8ZW58MHx8fHwxNzk2MTMxNjcwfDA&ixlib=rb-4.1.0&q=85",
+                "category": "Free Throw Clutch Shooting",
+                "description": "Sharpshooter guard at the free throw line with teammates lined up in high-tension late game moment."
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1505666287802-931dc83948e9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxiYXNrZXRiYWxsJTIwcGxheWVyJTIwYWN0aW9uJTIwY291cnR8ZW58MHx8fHwxNzk2MTMxNjcwfDA&ixlib=rb-4.1.0&q=85",
+                "category": "Retro Vintage Basketball Action",
+                "description": "Dramatic high-contrast monochrome basketball action capturing fast break tension."
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1639843091936-bb5fca7b5684?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwzfHxiYXNrZXRiYWxsJTIwcGxheWVyJTIwYWN0aW9uJTIwY291cnR8ZW58MHx8fHwxNzk2MTMxNjcwfDA&ixlib=rb-4.1.0&q=85",
+                "category": "Kinetic Drive / Playmaking",
+                "description": "Dynamic motion blur dribble drive penetration towards the paint."
+            }
+        ],
+        "streetball_and_court_vibes": [
+            {
+                "url": "https://images.unsplash.com/photo-1645533929330-90578b2cb649?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwyfHxvdXRkb29yJTIwYmFza2V0YmFsbCUyMGNvdXJ0JTIwaG9vcHxlbnwwfHx8fDE3OTYxMzE2Nzd8MA&ixlib=rb-4.1.0&q=85",
+                "category": "Retro Painted Outdoor Court",
+                "description": "Iconic painted dual-tone asphalt basketball court with red and cyan key markings under bright sky."
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1563302905-4830598613c0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHxvdXRkb29yJTIwYmFza2V0YmFsbCUyMGNvdXJ0JTIwaG9vcHxlbnwwfHx8fDE3OTYxMzE2Nzd8MA&ixlib=rb-4.1.0&q=85",
+                "category": "Asphalt Urban Blacktop",
+                "description": "Classic urban playground chain-link basketball court with white chalked 3-point lines on asphalt."
+            },
+            {
+                "url": "https://images.unsplash.com/photo-1758544919481-341c9964a570?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHw0fHxvdXRkb29yJTIwYmFza2V0YmFsbCUyMGNvdXJ0JTIwaG9vcHxlbnwwfHx8fDE3OTYxMzE2Nzd8MA&ixlib=rb-4.1.0&q=85",
+                "category": "Golden Hour Sunset Court",
+                "description": "Atmospheric golden-hour silhouette of streetball hoop and rim against vivid orange sky."
+            }
+        ]
+    },
+    "ui_components_architecture": {
+        "ScoreboardCard": {
+            "path": "/app/frontend/src/components/ScoreboardCard.js",
+            "purpose": "Displays a single match with Arena LED styling, team logos, quarter scores, quarter clock, live flashing status, and triggers Box Score dialog."
+        },
+        "LeagueSwitcher": {
+            "path": "/app/frontend/src/components/LeagueSwitcher.js",
+            "purpose": "Horizontal scrollable pill switcher for NBA, WNBA, EuroLeague, NCAA, etc., with active glow and count of live games."
+        },
+        "BoxScoreModal": {
+            "path": "/app/frontend/src/components/BoxScoreModal.js",
+            "purpose": "Comprehensive stat modal with starter/bench tables, shooting efficiency bars, and player plus-minus."
+        },
+        "StandingsWidget": {
+            "path": "/app/frontend/src/components/StandingsWidget.js",
+            "purpose": "Interactive standings table with conference filters, win streaks, differential, and playoff seed markers."
+        },
+        "PlayerCard": {
+            "path": "/app/frontend/src/components/PlayerCard.js",
+            "purpose": "Retro trading card design with jersey number badge, player photo, PPG/RPG/APG metric grid, and bio drawer."
+        },
+        "TeamDetailView": {
+            "path": "/app/frontend/src/components/TeamDetailView.js",
+            "purpose": "Detailed franchise view with team record, starting lineup, upcoming schedule, and arena information."
+        },
+        "NewsSection": {
+            "path": "/app/frontend/src/components/NewsSection.js",
+            "purpose": "Bento grid of basketball articles with tags, reading times, and full article reading modal."
+        },
+        "AdminCMS": {
+            "path": "/app/frontend/src/components/AdminCMS.js",
+            "purpose": "Admin portal for managing articles, featured game alerts, and scores with instant feedback via Sonner toasts."
+        },
+        "SearchDialog": {
+            "path": "/app/frontend/src/components/SearchDialog.js",
+            "purpose": "Instant search overlay across leagues, teams, players, and news articles."
+        }
+    },
+    "visual_enhancers": {
+        "court_lines_css": "Use SVG background patterns with 1px stroke rgba(255, 94, 30, 0.08) representing the key, free throw circle, and perimeter arcs on section headers.",
+        "led_glow_effects": "Use box-shadow: 0 0 20px rgba(255, 94, 30, 0.25) and text-shadow: 0 0 10px rgba(251, 191, 36, 0.5) for active score digits and live tags.",
+        "mesh_gradient_headers": "Subtle radial gradient: radial-gradient(circle at 50% 0%, rgba(255, 94, 30, 0.15) 0%, rgba(8, 9, 12, 0) 70%).",
+        "tactile_borders": "1px solid #222736 with hover:border-orange-500/50 transition-colors duration-200."
+    },
+    "testing_attributes": {
+        "mandatory_rule": "Every interactive button, tab, link, search input, league switcher pill, and modal trigger MUST have a distinct data-testid in kebab-case format.",
+        "examples": [
+            "data-testid=\"league-switch-nba\"",
+            "data-testid=\"league-switch-wnba\"",
+            "data-testid=\"league-switch-euroleague\"",
+            "data-testid=\"nav-scores-link\"",
+            "data-testid=\"nav-schedule-link\"",
+            "data-testid=\"nav-standings-link\"",
+            "data-testid=\"nav-news-link\"",
+            "data-testid=\"nav-teams-link\"",
+            "data-testid=\"nav-players-link\"",
+            "data-testid=\"search-open-button\"",
+            "data-testid=\"search-input-field\"",
+            "data-testid=\"game-card-101\"",
+            "data-testid=\"box-score-button-101\"",
+            "data-testid=\"admin-login-button\"",
+            "data-testid=\"admin-article-create-btn\"",
+            "data-testid=\"player-profile-card-stephen-curry\""
+        ]
+    },
+    "instructions_to_main_agent": [
+        "1. Inject the Google Fonts (Barlow Condensed, Chivo Mono, Plus Jakarta Sans) directly into public/index.html or @import in src/index.css.",
+        "2. Use the provided Unsplash photo URLs for heroes, action shots, and streetball courts. Do not use generic placeholders or broken links.",
+        "3. Implement the multi-league switcher with realistic pre-populated data for NBA, WNBA, EuroLeague, and NCAA (fixtures, scores, standings, rosters, news).",
+        "4. Connect frontend with the FastAPI backend for news CRUD and live data fetch, while keeping robust mock fallback data so every tab works immediately without network lag.",
+        "5. Ensure the top navigation bar and all modals have opaque/glass backgrounds (never 100% transparent) with data-testid attributes on every key element.",
+        "6. Include the Admin CMS with pre-filled demo login so reviewers can immediately test adding and editing news articles.",
+        "7. Use Sonner toasts for copy links, admin actions, and league switches."
+    ],
+    "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+        "anti_ai_slop": "Avoid generic white/gray cards or boring centered layouts. Use aggressive typography hierarchy, high-contrast night-court dark backgrounds, neon orange highlights, and asymmetrical bento grids.",
+        "transitions": "Never use 'transition: all'. Explicitly use 'transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease'.",
+        "accessibility": "Ensure all text on dark surfaces exceeds APCA / WCAG AA contrast standards. Use orange/amber accents intentionally for status, clocks, and action buttons, not as whole-page washes.",
+        "spacing": "Never let text touch card borders; use p-5 to p-8 consistently. Add py-12 to py-20 between major sections for premium sports publication feel.",
+        "data_testids": "Ensure every button, input, tab, card, and modal trigger includes data-testid."
+    }
+}
