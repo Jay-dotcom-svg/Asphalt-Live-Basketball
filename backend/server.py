@@ -4,7 +4,7 @@ import json
 import logging
 import uuid
 import os
-from contextlib import suppress
+from contextlib import asynccontextmanager, suppress
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Annotated, Optional
@@ -24,10 +24,10 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
 try:
-    from backend.auth import build_auth_router, require_user
+    from backend.auth import DEV_JWT_SECRET, build_auth_router, require_user
     from backend import alerts, espn
 except ModuleNotFoundError:
-    from auth import build_auth_router, require_user
+    from auth import DEV_JWT_SECRET, build_auth_router, require_user
     import alerts
     import espn
 
@@ -60,7 +60,33 @@ async def ensure_indexes() -> None:
             except Exception as exc:
                 logging.getLogger(__name__).error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
 
-app = FastAPI(title="Asphalt & Arena API")
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    jwt_secret = os.environ.get("JWT_SECRET", "").strip()
+    if os.environ.get("APP_ENV", "").lower() == "production" and (
+        not jwt_secret or jwt_secret == DEV_JWT_SECRET or jwt_secret.startswith("local-dev-") or len(jwt_secret) < 32
+    ):
+        raise RuntimeError("Production requires a strong JWT_SECRET (at least 32 characters).")
+    if not jwt_secret:
+        logger.warning("JWT_SECRET is not set; using insecure development fallback.")
+    _app.state.index_task = asyncio.create_task(ensure_indexes())
+    for old, new in RETIRED_ROLES.items():
+        await db.users.update_many({"role": old}, {"$set": {"role": new}})
+    try:
+        yield
+    finally:
+        _app.state.index_task.cancel()
+        with suppress(asyncio.CancelledError):
+            await _app.state.index_task
+        await espn.close_client()
+        client.close()
+
+
+app = FastAPI(title="Asphalt & Arena API", lifespan=lifespan)
 api_router = APIRouter(prefix="/api")
 
 # ---------- Models ----------
@@ -392,10 +418,11 @@ async def search(q: str = Query(min_length=2, max_length=60), slug: str = Depend
 app.include_router(api_router)
 app.include_router(build_auth_router(db))
 
+_cors_origins = [o.strip() for o in os.environ.get("CORS_ORIGINS", "*").split(",") if o.strip()] or ["*"]
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_credentials="*" not in _cors_origins,
+    allow_origins=_cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
     expose_headers=["X-Feed-Stale-Since"],
@@ -413,24 +440,3 @@ async def feed_status(request, call_next):
     if holder.get("stale_since"):
         response.headers["X-Feed-Stale-Since"] = str(int(holder["stale_since"]))
     return response
-
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-logger = logging.getLogger(__name__)
-
-
-@app.on_event("startup")
-async def startup():
-    if not os.environ.get("JWT_SECRET"):
-        logger.warning("JWT_SECRET is not set; using insecure development fallback.")
-    app.state.index_task = asyncio.create_task(ensure_indexes())
-    for old, new in RETIRED_ROLES.items():
-        await db.users.update_many({"role": old}, {"$set": {"role": new}})
-
-
-@app.on_event("shutdown")
-async def shutdown_db_client():
-    app.state.index_task.cancel()
-    with suppress(asyncio.CancelledError):
-        await app.state.index_task
-    await espn.close_client()
-    client.close()

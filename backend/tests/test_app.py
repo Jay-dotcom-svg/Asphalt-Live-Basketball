@@ -19,7 +19,7 @@ class TestAuth:
         assert auth.verify_password("anything", "") is False
 
     def test_jwt_roundtrip_and_invalid_token(self, monkeypatch):
-        monkeypatch.setenv("JWT_SECRET", "unit-test-secret-key")
+        monkeypatch.setenv("JWT_SECRET", "unit-test-secret-key-at-least-32-bytes")
         token = auth.create_access_token("usr_123", "fan@example.com", "member")
         claims = auth.verify_session_token(token)
         assert claims["sub"] == "usr_123"
@@ -29,6 +29,12 @@ class TestAuth:
         with pytest.raises(HTTPException) as exc:
             auth.verify_session_token(token + "tampered")
         assert exc.value.status_code == 401
+
+    def test_production_requires_jwt_secret(self, monkeypatch):
+        monkeypatch.setenv("APP_ENV", "production")
+        monkeypatch.delenv("JWT_SECRET", raising=False)
+        with pytest.raises(RuntimeError):
+            auth._jwt_secret()
 
 
 class TestEspnAdapter:

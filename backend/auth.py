@@ -11,8 +11,16 @@ from pydantic import BaseModel, EmailStr, Field
 from pymongo.errors import DuplicateKeyError
 
 
+DEV_JWT_SECRET = "dev-insecure-jwt-secret-change-me-32bytes"
+
+
 def _jwt_secret() -> str:
-    return os.environ.get("JWT_SECRET") or "dev-insecure-jwt-secret-change-me"
+    secret = os.environ.get("JWT_SECRET", "").strip()
+    if secret:
+        return secret
+    if os.environ.get("APP_ENV", "").lower() == "production":
+        raise RuntimeError("JWT_SECRET must be set in production")
+    return DEV_JWT_SECRET
 
 
 def _jwt_expire_hours() -> int:

@@ -6,7 +6,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "@/components/auth/AuthProvider";
 
-export const API = `${process.env.REACT_APP_BACKEND_URL || "http://localhost:8000"}/api`;
+const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "http://localhost:8000").replace(/\/+$/, "");
+export const API = `${BACKEND_URL}/api`;
 
 export const LEAGUES = [
   { key: "nba", name: "NBA" },

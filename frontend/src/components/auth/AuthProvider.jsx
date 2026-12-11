@@ -1,8 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import axios from "axios";
+import { API } from "@/lib/api";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://localhost:8000";
-const API = `${BACKEND_URL}/api`;
 const STORAGE_KEY = "aa_auth_session";
 
 const AuthContext = createContext(null);
